@@ -1,35 +1,56 @@
-# IST 256 Project
+# PSU Academic Tickets & Event Approval
 
-A student project that combines a ticketing website with a content submission and approval workflow. The static pages are served by an Express application, and submissions are stored in SQLite.
+**Coursework project · IST 256**
+
+A web development prototype exploring event-ticket workflows and event proposal review. The repository contains two related but separate flows: a browser-based ticketing demo and an event-submission/approval workflow backed by an Express API and SQLite.
+
+## What the project demonstrates
+
+- **Ticketing demo:** browse and manage sample listings, sign up, use a cart, and preview a registration flow. The storefront stores demo state in browser `localStorage`.
+- **Event submission and approval:** submit an event proposal, review it in a queue, and change its status. The React pages call a JSON REST API served by Express; submission records are stored in SQLite.
+- **Input and state handling:** validate required form fields, create records as `Pending`, filter by status, and accept only the supported `Pending`, `Approved`, or `Rejected` transitions.
+
+## How the system fits together
+
+~~~mermaid
+flowchart LR
+  A["Ticketing pages"] <--> B["Browser localStorage"]
+  C["React submission page"] -->|POST| D["Express REST API"]
+  E["React approval queue"] -->|GET and PATCH| D
+  D <--> F["SQLite submissions"]
+~~~
+
+The ticket catalog/cart and the event-approval workflow use separate storage paths. That keeps the coursework prototypes simple to run, while making data ownership and the next integration step visible.
+
+## Concepts and skills practiced
+
+- Translating user tasks into page flows and form requirements
+- HTML, CSS, JavaScript, Bootstrap, and React-based interfaces
+- Client-side state and browser storage
+- JSON requests, REST routes, and API error handling
+- SQLite schema design, parameterized queries, and CRUD operations
+- Input validation and approval-state transitions
+- Separating demo behavior from production capabilities
 
 ## Run locally
 
-1. Install Node.js 16 or a compatible later release.
-2. From this directory, install dependencies:
+Requires Node.js 16 or later.
 
-   ```sh
-   npm install
-   ```
+~~~sh
+npm install
+npm start
+~~~
 
-3. Start the server:
+Then open http://localhost:3000. The Express server serves the project pages and the submission API. SQLite creates its local database when the server starts; the database file is excluded from Git.
 
-   ```sh
-   npm start
-   ```
+## API
 
-4. Open http://localhost:3000.
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/submissions` | List submissions; optionally filter with `?status=Pending`, `Approved`, or `Rejected` |
+| `POST` | `/api/submissions` | Create a submission; requires `title`, `description`, `speaker`, and `category` |
+| `PATCH` | `/api/submissions/:id` | Change a submission's status |
 
-The SQLite database file is created locally when the server initializes the submissions table. It is intentionally excluded from Git so each checkout starts with a clean local database.
+## Scope and next iteration
 
-## Submission API
-
-- `GET /api/submissions` — list submissions; add `?status=Pending`, `?status=Approved`, or `?status=Rejected` to filter.
-- `POST /api/submissions` — create a submission. Requires `title`, `description`, `speaker`, and `category`; `date` and `location` are optional.
-- `PATCH /api/submissions/:id` — set a submission status to `Pending`, `Approved`, or `Rejected`.
-
-## Project files
-
-- `server.js`, `db.js` — Express API and SQLite setup.
-- `submission.html`, `submission.jsx`, `approval.html`, `approval.jsx` — proposal submission and review pages.
-- `index.html`, `signup.html`, `tickets.html`, `cart.html`, `finalization.html` — ticketing flow.
-- `styles.css`, `*.js`, `*.json` — page behavior, styling, and sample ticket data.
+This is a local coursework prototype. Ticket data is sample data, and the storefront does not process payments. It has no production authentication or deployed service. The next system-design step would be to bring ticket and submission data behind one API, then add automated tests and an authentication model before considering deployment.

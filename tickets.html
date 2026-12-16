@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>PSU Academic Tickets – Product Management</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+   <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+         <a class="navbar-brand" href="index.html">PSU Academic Tickets</a>
+         <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+         <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+               <li class="nav-item"><a class="nav-link active" href="tickets.html">Product Management</a></li>
+               <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+               <li class="nav-item"><a class="nav-link" href="cart.html">Shopping Cart</a></li>
+            </ul>
+         </div>
+      </div>
+   </nav>
+
+   <main class="container py-4">
+      <h1 class="h4 mb-3">Manage Academic Event Tickets</h1>
+      <p class="text-muted">Add, search, update, and buy tickets for PSU academic events.</p>
+
+      <div id="status" class="mb-3"></div>
+
+      <form id="ticketForm" class="row g-3" novalidate>
+         <div class="col-md-3">
+            <label class="form-label" for="id">Ticket ID*</label>
+            <input id="id" class="form-control" placeholder="e.g., TIX-ACAD-1001" required>
+         </div>
+         <div class="col-md-5">
+            <label class="form-label" for="title">Event Title*</label>
+            <input id="title" class="form-control" placeholder="e.g., Data Science Workshop" required>
+         </div>
+         <div class="col-md-4">
+            <label class="form-label" for="category">Category*</label>
+            <select id="category" class="form-select" required>
+          <option value="">Choose...</option>
+          <option>Academic Conference</option>
+          <option>Club Event</option>
+          <option>Workshop</option>
+          <option>Seminar</option>
+          <option>Career Fair</option>
+          <option>Alumni Connection</option>
+          <option>Other</option>
+        </select>
+         </div>
+         <div class="col-md-3">
+            <label class="form-label" for="uom">Unit of Measure*</label>
+            <select id="uom" class="form-select" required>
+          <option value="">Choose...</option>
+          <option>Per Ticket</option>
+          <option>Per Package</option>
+        </select>
+         </div>
+         <div class="col-md-3">
+            <label class="form-label" for="price">Price (USD)*</label>
+            <input id="price" type="number" step="0.01" min="0" class="form-control" placeholder="e.g., 15.00" required>
+         </div>
+         <div class="col-md-3">
+            <label class="form-label" for="qty">Quantity Available*</label>
+            <input id="qty" type="number" min="0" step="1" class="form-control" placeholder="e.g., 50" required>
+         </div>
+         <div class="col-md-3">
+            <label class="form-label" for="eventdate">Event Date (optional)</label>
+            <input id="eventdate" type="date" class="form-control">
+         </div>
+         <div class="col-md-6">
+            <label class="form-label" for="info">Location/Room (optional)</label>
+            <input id="info" class="form-control" placeholder="e.g., Westgate E202">
+         </div>
+         <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save / Update</button>
+            <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+            <button type="button" class="btn btn-outline-danger" id="deleteBtn">Delete</button>
+         </div>
+      </form>
+
+      <div class="row mt-4">
+         <div class="col-md-6">
+            <label class="form-label" for="search">Search (ID/Title/Category)</label>
+            <input id="search" class="form-control" placeholder="type to filter...">
+         </div>
+      </div>
+
+      <div class="table-responsive mt-3">
+         <table class="table table-sm table-striped align-middle" id="ticketsTable">
+            <thead class="table-dark">
+               <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>UoM</th>
+                  <th class="text-end">Price</th>
+                  <th class="text-end">Qty</th>
+                  <th>Date</th>
+                  <th>Location</th>
+                  <th>Actions</th>
+               </tr>
+            </thead>
+            <tbody></tbody>
+         </table>
+      </div>
+
+      <h2 class="h6 mt-4">JSON Data Preview (tickets + users + orders)</h2>
+      <pre id="jsonPreview" class="p-3 bg-light border rounded small"></pre>
+   </main>
+
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="tickets.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+[
+   {
+      "id": "TIX-1001",
+      "title": "PSU Spring Concert",
+      "category": "Concert",
+      "uom": "Per Ticket",
+      "price": 49.99,
+      "info": "Row B"
+   },
+   {
+      "id": "TIX-2002",
+      "title": "Football Home Opener",
+      "category": "Sports",
+      "uom": "Per Ticket",
+      "price": 89.0,
+      "info": "Section 109"
+   },
+   
+   {
+      "tickets": [ ],
+      "users": [ ],
+      "orders": [ ]
+   }
+   
+]

@@ -1,0 +1,123 @@
+body {
+   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+   background-color: #ede6f7;
+   margin: 0;
+   padding: 0;
+}
+
+.custom-navbar {
+   background-color:#311450;
+}
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand {
+   color: white;
+  font-weight: bold;
+  font-size: 23px;
+}
+
+.custom-navbar-brand {
+   font-weight: bold;
+   font-size: 1.5rem;
+   color: #f0e6ff !important;
+}
+
+.custom-navbar .nav-link {
+   color: #f0e6ff !important;
+   font-weight: 500;
+}
+
+.custom-navbar .nav-link.active {
+   text-decoration: underline;
+}
+.custom-navbar .navbar-toggler-icon {
+   filter: invert(1);
+}
+
+header {
+   text-align: center;
+   background-color: #9a79b8;
+   color: #f0e6ff;
+   border-radius: 10px;
+   padding: 50px 20px;
+   margin-bottom: 30px;
+}
+
+header h1 {
+   font-size: 2rem;
+   margin-bottom: 10px;
+}
+
+header p {
+   font-size: 1.1rem;
+}
+
+.card {
+   border-radius: 10px;
+   border: none;
+   box-shadow: 0 4px 8px rgba(93, 58, 130, 0.2);
+   background-color: #f5f0fa;
+}
+
+.card h5 {
+   color: #5d3a82;
+   font-weight: bold;
+}
+
+.card p,
+.card ul {
+   color: #4b2c73;
+}
+
+footer {
+   background-color: #5d3a82;
+   color: #f0e6ff;
+   padding: 20px 0;
+   text-align: center;
+   margin-top: 50px;
+}
+
+pre#jsonPreview {
+   max-height: 380px;
+   overflow: auto;
+}
+
+.table td,
+.table th {
+   vertical-align: middle;
+}
+
+
+.custom-header h1{
+font-size: 35px;
+font-weight: bold;
+color: #311450;
+}
+.custom-header p {
+   font-size:20px;
+   color:#311450;
+   font-weight: 500;
+}
+.custom-header{
+   background: linear-gradient(#aa81d6,
+         rgb(237, 228, 244));
+}
+.custom-navbar .nav-link {
+   font-family: 'Poppins', sans-serif;
+ 
+   font-size: 18px;
+   font-weight: 500;
+   color: white;
+}
+
+.table-dark th {
+   background-color: #311450 !important;
+   color: #fff !important;
+}
+
+.table {
+   width: 100%;
+   border-collapse: collapse;
+}
+thead.table-dark th {
+   border-color: #311450 !important;
+}
